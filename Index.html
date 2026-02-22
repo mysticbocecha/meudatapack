@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor de Datapack - Meu Projeto</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+        }
+        body { font-family: sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 20px; }
+        .container { max-width: 600px; margin: auto; background: var(--card); padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: var(--primary); font-size: 22px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
+        input, select, button { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        button { background: var(--primary); color: white; border: none; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        button:hover { opacity: 0.9; }
+        .player-row { display: flex; gap: 10px; margin-bottom: 8px; align-items: center; }
+        .player-row span { flex: 1; font-size: 14px; color: #64748b; }
+        .player-row input { flex: 2; }
+        #editor-section { display: none; margin-top: 20px; border-top: 2px solid #eee; pt: 20px; }
+        .preview-img { width: 80px; height: 80px; display: block; margin: 10px auto; border: 1px dashed #ccc; border-radius: 8px; object-fit: contain; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>⚒️ Criador de Datapack</h1>
+    
+    <div class="form-group">
+        <label>Seu Nick:</label>
+        <input type="text" id="editor-name" placeholder="Ex: Jogador_01">
+    </div>
+
+    <div class="form-group">
+        <label>Escolha o Time Original:</label>
+        <select id="team-select" onchange="liberarEditor()">
+            <option value="">-- Selecione um time --</option>
+            <option value="Vasco">Vasco</option>
+            <option value="Flamengo">Flamengo</option>
+            <option value="Palmeiras">Palmeiras</option>
+            <option value="São Paulo">São Paulo</option>
+        </select>
+    </div>
+
+    <div id="editor-section">
+        <div class="form-group">
+            <label>Novo Nome do Time:</label>
+            <input type="text" id="new-team-name" placeholder="Ex: Dragon Ball FC">
+        </div>
+
+        <div class="form-group">
+            <label>Upload do Escudo (PNG):</label>
+            <input type="file" id="shield-upload" accept="image/*" onchange="previewImage(event)">
+            <img id="preview" class="preview-img" src="#" alt="Preview" style="display:none;">
+        </div>
+
+        <label>Editar Jogadores:</label>
+        <div id="players-list">
+            </div>
+
+        <button onclick="enviarDados()">ENVIAR TIME EDITADO</button>
+    </div>
+</div>
+
+<script>
+    const jogadoresBase = ["Goleiro 1", "Zagueiro 1", "Zagueiro 2", "Lateral D", "Lateral E", "Meia 1", "Meia 2", "Atacante 1", "Atacante 2"];
+
+    function liberarEditor() {
+        const team = document.getElementById('team-select').value;
+        const section = document.getElementById('editor-section');
+        const list = document.getElementById('players-list');
+        
+        if(team) {
+            section.style.display = 'block';
+            list.innerHTML = '';
+            jogadoresBase.forEach((pos, index) => {
+                list.innerHTML += `
+                    <div class="player-row">
+                        <span>${pos}:</span>
+                        <input type="text" placeholder="Novo nome">
+                    </div>`;
+            });
+        } else {
+            section.style.display = 'none';
+        }
+    }
+
+    function previewImage(event) {
+        const reader = new FileReader();
+        reader.onload = function() {
+            const output = document.getElementById('preview');
+            output.src = reader.result;
+            output.style.display = 'block';
+        };
+        reader.readAsDataURL(event.target.files[0]);
+    }
+
+    function enviarDados() {
+        const nick = document.getElementById('editor-name').value;
+        if(!nick) return alert("Por favor, digite seu Nick!");
+        
+        alert("Sucesso! " + nick + ", seu time foi enviado para a fila de processamento.");
+        // Aqui no futuro conectamos com o banco de dados
+    }
+</script>
+
+</body>
+</html>
